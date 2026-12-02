@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antojitos con Amor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fff3f6;--card:#ffffff;--ink:#3a1730;--soft:#7d5a72;--pink:#e8366f;--pink2:#ffd6e3;--butter:#ffd36b;--mint:#bdeedd;--line:#f3c9d8;--on-pink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1223;--card:#3b1c31;--ink:#fff0f5;--soft:#d9b3c7;--pink:#ff6b98;--pink2:#5b2745;--butter:#ffd36b;--mint:#2f5e51;--line:#5b2745;--on-pink:#2a1223;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1223;--card:#3b1c31;--ink:#fff0f5;--soft:#d9b3c7;--pink:#ff6b98;--pink2:#5b2745;--butter:#ffd36b;--mint:#2f5e51;--line:#5b2745;--on-pink:#2a1223;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.hero{text-align:center;padding:44px 0 28px}
+.hero .snacks{font-size:2.2rem;letter-spacing:.3rem}
+.hero h1{font-size:clamp(2.6rem,10vw,4.6rem);color:var(--pink);font-weight:700;margin-top:8px}
+.hero p.slogan{font-family:Fredoka,sans-serif;font-size:1.3rem;font-weight:500;margin:10px 0 0}
+.hero p.sub{max-width:46ch;margin:14px auto 0;color:var(--soft)}
+.hero a.cta{display:inline-block;margin-top:20px;background:var(--pink);color:var(--on-pink);text-decoration:none;font-weight:800;padding:12px 26px;border-radius:999px}
+.band{height:14px;background:repeating-linear-gradient(90deg,var(--pink) 0 24px,var(--butter) 24px 48px,var(--mint) 48px 72px)}
+section.item{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;margin:26px 0}
+section.item h2{font-size:1.9rem}
+section.item p.d{color:var(--soft);margin:6px 0 16px}
+.field{margin:14px 0}
+.field>label,.field>span.l{display:block;font-weight:800;font-size:.92rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:9px 16px;border-radius:999px;border:2px solid var(--line);cursor:pointer;font-weight:600;background:var(--bg)}
+.chips input:checked+label{background:var(--pink);border-color:var(--pink);color:var(--on-pink)}
+.chips input:focus-visible+label{outline:3px solid var(--butter);outline-offset:2px}
+select,input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--bg)}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:1.3rem;color:var(--pink);font-weight:800;cursor:pointer}
+.qty output{min-width:38px;text-align:center;font-weight:800}
+.btn{border:0;cursor:pointer;font:800 1rem Nunito,sans-serif;background:var(--pink);color:var(--on-pink);padding:12px 22px;border-radius:999px}
+.btn.alt{background:var(--butter);color:#3a1730}
+.hidden{display:none}
+#pedido h2{font-size:1.9rem}
+.lista{list-style:none;padding:0;margin:14px 0}
+.lista li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;background:var(--bg);border-radius:16px;margin-bottom:8px}
+.lista li button{border:0;background:none;color:var(--pink);font-weight:800;cursor:pointer;font-size:.9rem}
+.vacio{color:var(--soft);padding:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.msg{min-height:1.4em;font-weight:700;color:var(--pink);margin-top:10px}
+footer{text-align:center;color:var(--soft);padding:26px 0 90px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;justify-content:center;gap:6px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--pink);color:var(--on-pink);font-weight:800;text-decoration:none}
+.bar.on{display:flex}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="snacks" aria-hidden="true">🍿 🍡 🥪 🧁 🌭 🍦</div>
+  <h1>Antojitos con Amor</h1>
+  <p class="slogan">Pequeños antojos, grandes momentos.</p>
+  <p class="sub">Elige tus snacks, arma tu pedido y envíanoslo en un minuto. Te confirmamos disponibilidad y detalles por mensaje.</p>
+  <a class="cta" href="#menu">Ver el catálogo</a>
+</header>
+<div class="band"></div>
+
+<main class="wrap" id="menu">
+
+  <section class="item" id="palomitas">
+    <h2>🍿 Palomitas</h2>
+    <p class="d">Bolsitas listas para regalar, repartir o disfrutar en la fiesta.</p>
+    <div class="field"><span class="l">Sabor</span>
+      <div class="chips" data-name="pal-sabor">
+        <input type="radio" name="pal-sabor" id="ps1" value="Caramelizadas" checked><label for="ps1">Caramelizadas</label>
+        <input type="radio" name="pal-sabor" id="ps2" value="Simples"><label for="ps2">Simples</label>
+      </div></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de bolsitas</span><div class="qty" data-q="pal"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-pal">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="pinchos">
+    <h2>🍡 Pinchos de masmelow</h2>
+    <p class="d">Decorados con colores y detalles de la temática que tú elijas.</p>
+    <div class="field"><label for="pin-tema">Temática</label>
+      <select id="pin-tema">
+        <option>Cumpleaños</option><option>Unicornio</option><option>Princesas</option><option>Superhéroes</option><option>Baby shower</option><option>Navidad</option><option>Halloween</option><option>San Valentín</option><option>Sin temática (colores a elegir)</option><option>Otra (la describo en notas)</option>
+      </select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de pinchos</span><div class="qty" data-q="pin"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-pin">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="sandwiches">
+    <h2>🥪 Sándwiches mini</h2>
+    <p class="d">Pequeños, frescos y perfectos para mesas de dulces y bocadillos.</p>
+    <div class="field"><span class="l">Estilo</span>
+      <div class="chips">
+        <input type="radio" name="san-estilo" id="se1" value="Simples" checked><label for="se1">Simples</label>
+        <input type="radio" name="san-estilo" id="se2" value="Temáticos"><label for="se2">Con temática</label>
+      </div></div>
+    <div class="field hidden" id="san-tema-box"><label for="san-tema">Temática</label>
+      <select id="san-tema"><option>Cumpleaños</option><option>Unicornio</option><option>Princesas</option><option>Superhéroes</option><option>Baby shower</option><option>Navidad</option><option>Halloween</option><option>Otra (la describo en notas)</option></select></div>
+    <div class="field"><label for="san-relleno">Relleno</label>
+      <select id="san-relleno"><option>Jamón y queso</option><option>Pollo</option><option>Atún</option><option>Vegetariano</option><option>Otro (lo describo en notas)</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de sándwiches</span><div class="qty" data-q="san"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-san">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="cupcakes">
+    <h2>🧁 Cupcakes</h2>
+    <p class="d">Suaves, decorados y listos para endulzar tu mesa.</p>
+    <div class="field"><span class="l">Sabor</span>
+      <div class="chips">
+        <input type="radio" name="cup-sabor" id="cs1" value="Chocolate" checked><label for="cs1">Chocolate</label>
+        <input type="radio" name="cup-sabor" id="cs2" value="Vainilla"><label for="cs2">Vainilla</label>
+        <input type="radio" name="cup-sabor" id="cs3" value="Fresa"><label for="cs3">Fresa</label>
+      </div></div>
+    <div class="field"><label for="cup-glaseado">Tipo de glaseado</label>
+      <select id="cup-glaseado"><option>Buttercream</option><option>Crema chantilly</option><option>Queso crema</option><option>Ganache de chocolate</option><option>Fondant decorado</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de cupcakes</span><div class="qty" data-q="cup"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-cup">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="hotdog">
+    <h2>🌭 Hot dogs</h2>
+    <p class="d">Calientes, jugosos y con el toque que más te guste.</p>
+    <div class="field"><label for="hd-tipo">Estilo</label>
+      <select id="hd-tipo"><option>Clásico</option><option>Con queso</option><option>Con todo</option><option>Mini (para fiestas)</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de hot dogs</span><div class="qty" data-q="hd"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-hd">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="hamburguesas">
+    <h2>🍔 Mini hamburguesas</h2>
+    <p class="d">Pequeñas en tamaño, gigantes en sabor.</p>
+    <div class="field"><label for="ham-tipo">Tipo</label>
+      <select id="ham-tipo"><option>Res con queso</option><option>Res sencilla</option><option>Pollo con queso</option><option>Pollo sencilla</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de mini hamburguesas</span><div class="qty" data-q="ham"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-ham">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="nachos">
+    <h2>🧀 Nachos con queso</h2>
+    <p class="d">Crujientes, bañados en queso caliente.</p>
+    <div class="field"><span class="l">Presentación</span>
+      <div class="chips">
+        <input type="radio" name="nac-tam" id="nt1" value="individual" checked><label for="nt1">Individual</label>
+        <input type="radio" name="nac-tam" id="nt2" value="para compartir"><label for="nt2">Para compartir</label>
+      </div></div>
+    <div class="field"><span class="l">Jalapeños</span>
+      <div class="chips">
+        <input type="radio" name="nac-jal" id="nj1" value="con jalapeños" checked><label for="nj1">Con jalapeños</label>
+        <input type="radio" name="nac-jal" id="nj2" value="sin jalapeños"><label for="nj2">Sin jalapeños</label>
+      </div></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de porciones</span><div class="qty" data-q="nac"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-nac">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="zambo">
+    <h2>🎃 Zambo preparado</h2>
+    <p class="d">El antojito de siempre, preparado al momento.</p>
+    <div class="field"><label for="zam-prep">Preparación</label>
+      <select id="zam-prep"><option>Con todo (carne molida, repollo, cebolla, salsa y queso)</option><option>A elegir (describo los ingredientes en notas)</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de porciones</span><div class="qty" data-q="zam"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-zam">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="nieves">
+    <h2>🍦 Nieves</h2>
+    <p class="d">Frías y cremosas. Disponibles solo en vasito.</p>
+    <div class="field"><span class="l">Sabor</span>
+      <div class="chips">
+        <input type="radio" name="nie-sabor" id="ns1" value="Vainilla" checked><label for="ns1">Vainilla</label>
+        <input type="radio" name="nie-sabor" id="ns2" value="Mango"><label for="ns2">Mango</label>
+        <input type="radio" name="nie-sabor" id="ns3" value="Sandía"><label for="ns3">Sandía</label>
+        <input type="radio" name="nie-sabor" id="ns4" value="Chicle"><label for="ns4">Chicle</label>
+      </div></div>
+    <div class="field"><label for="nie-extra">Topping o extra</label>
+      <select id="nie-extra"><option>Sencilla (sin topping)</option><option>Con topping de gomitas</option><option>Con tamarindo</option><option>Con extra de dulce de leche</option></select></div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de nieves</span><div class="qty" data-q="nie"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-nie">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="bebidas">
+    <h2>🥤 Bebidas</h2>
+    <p class="d">Refrescos y jugos naturales para acompañar tus antojitos.</p>
+    <div class="field"><span class="l">Tipo de bebida</span>
+      <div class="chips">
+        <input type="radio" name="beb-tipo" id="bt1" value="lata" checked><label for="bt1">Refresco en lata</label>
+        <input type="radio" name="beb-tipo" id="bt2" value="botella"><label for="bt2">Refresco en botella</label>
+        <input type="radio" name="beb-tipo" id="bt3" value="jugo"><label for="bt3">Jugo natural</label>
+      </div></div>
+    <div id="beb-ref">
+      <div class="field"><label for="beb-sabor">Sabor del refresco</label>
+        <select id="beb-sabor"><option>Cola</option><option>Naranja</option><option>Lima-limón</option><option>Otro (lo describo en notas)</option></select></div>
+      <div class="field hidden" id="beb-tam-box"><label for="beb-tam">Tamaño de la botella</label>
+        <select id="beb-tam"><option>Personal</option><option>2 litros</option><option>Otro (lo describo en notas)</option></select></div>
+    </div>
+    <div id="beb-jug" class="hidden">
+      <div class="field"><span class="l">Sabor</span>
+        <div class="chips">
+          <input type="radio" name="jug-sabor" id="js1" value="horchata" checked><label for="js1">Horchata</label>
+          <input type="radio" name="jug-sabor" id="js2" value="limonada"><label for="js2">Limonada</label>
+        </div></div>
+      <div class="field"><span class="l">Presentación</span>
+        <div class="chips">
+          <input type="radio" name="jug-pres" id="jp1" value="vaso" checked><label for="jp1">Vaso</label>
+          <input type="radio" name="jug-pres" id="jp2" value="bolsa"><label for="jp2">Bolsa</label>
+        </div></div>
+    </div>
+    <div class="row">
+      <div class="field"><span class="l">Cantidad de bebidas</span><div class="qty" data-q="beb"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div>
+      <button class="btn" type="button" id="add-beb">🛒 Enviar al carrito</button>
+    </div>
+  </section>
+
+  <section class="item" id="pedido">
+    <h2>🛒 Tu carrito</h2>
+    <ul class="lista" id="lista"></ul>
+    <p class="vacio" id="vacio">Tu carrito está vacío. Elige un snack y pulsa “Enviar al carrito”.</p>
+    <div class="grid">
+      <div class="field"><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
+      <div class="field"><label for="fecha">Fecha del evento</label><input type="date" id="fecha"></div>
+      <div class="field"><label for="evento">Tipo de evento</label><input type="text" id="evento" placeholder="Cumpleaños, baby shower, reunión…"></div>
+      <div class="field"><label for="entrega">Entrega o recogida</label>
+        <select id="entrega"><option>Recoger en el local</option><option>Entrega a domicilio</option></select></div>
+    </div>
+    <div class="field"><label for="notas">Notas, colores o detalles especiales</label><textarea id="notas" rows="3"></textarea></div>
+    <div class="acts">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Hacer mi pedido</a>
+      <a class="btn alt" id="cot" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar cotización</a>
+      <button class="btn alt" type="button" id="copiar">Copiar carrito</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</main>
+
+<div class="band"></div>
+<a class="bar" id="bar" href="#pedido">🛒 <span id="cnt">0</span> en el carrito · Ver carrito</a>
+<footer class="wrap"><strong style="font-family:Fredoka,sans-serif">Antojitos con Amor</strong><br>Pequeños antojos, grandes momentos.</footer>
+
+<script>
+// Pon aquí el número de WhatsApp del negocio con código de país, solo dígitos (ej. "50499999999").
+var WHATSAPP = "";
+var items = [];
+var $ = function(s){return document.querySelector(s)};
+var qty = {pal:10, pin:12, san:12, cup:12, hd:10, ham:10, nac:4, zam:4, nie:6, beb:6};
+
+document.querySelectorAll(".qty").forEach(function(box){
+  var k = box.dataset.q, out = box.querySelector("output"), b = box.querySelectorAll("button");
+  b[0].onclick = function(){ qty[k] = Math.max(1, qty[k]-1); out.textContent = qty[k]; };
+  b[1].onclick = function(){ qty[k] += 1; out.textContent = qty[k]; };
+});
+
+function val(name){ return document.querySelector("input[name="+name+"]:checked").value; }
+
+document.querySelectorAll("input[name=san-estilo]").forEach(function(r){
+  r.onchange = function(){ $("#san-tema-box").classList.toggle("hidden", val("san-estilo") !== "Temáticos"); };
+});
+
+$("#add-pal").onclick = function(){
+  items.push(qty.pal + " bolsitas de palomitas " + val("pal-sabor").toLowerCase());
+  render(); };
+$("#add-pin").onclick = function(){
+  items.push(qty.pin + " pinchos de masmelow · temática: " + $("#pin-tema").value);
+  render(); };
+$("#add-san").onclick = function(){
+  var est = val("san-estilo");
+  var t = est === "Temáticos" ? " con temática de " + $("#san-tema").value : " simples";
+  items.push(qty.san + " sándwiches mini" + t + " · relleno: " + $("#san-relleno").value);
+  render(); };
+
+$("#add-cup").onclick = function(){
+  items.push(qty.cup + " cupcakes de " + val("cup-sabor").toLowerCase() + " · glaseado: " + $("#cup-glaseado").value.toLowerCase());
+  render(); };
+$("#add-hd").onclick = function(){
+  items.push(qty.hd + " hot dogs · estilo: " + $("#hd-tipo").value.toLowerCase());
+  render(); };
+$("#add-ham").onclick = function(){
+  items.push(qty.ham + " mini hamburguesas · " + $("#ham-tipo").value.toLowerCase());
+  render(); };
+$("#add-nac").onclick = function(){
+  items.push(qty.nac + " porciones de nachos con queso (" + val("nac-tam") + ", " + val("nac-jal") + ")");
+  render(); };
+$("#add-zam").onclick = function(){
+  items.push(qty.zam + " zambo preparado · " + $("#zam-prep").value.toLowerCase());
+  render(); };
+$("#add-nie").onclick = function(){
+  items.push(qty.nie + " nieves en vasito de " + val("nie-sabor").toLowerCase() + " · " + $("#nie-extra").value.toLowerCase());
+  render(); };
+
+function bebToggle(){
+  var t = val("beb-tipo");
+  $("#beb-ref").classList.toggle("hidden", t === "jugo");
+  $("#beb-tam-box").classList.toggle("hidden", t !== "botella");
+  $("#beb-jug").classList.toggle("hidden", t !== "jugo");
+}
+document.querySelectorAll("input[name=beb-tipo]").forEach(function(r){ r.onchange = bebToggle; });
+$("#add-beb").onclick = function(){
+  var t = val("beb-tipo"), x;
+  if(t === "lata") x = qty.beb + " refrescos en lata · " + $("#beb-sabor").value.toLowerCase();
+  else if(t === "botella") x = qty.beb + " refrescos en botella (" + $("#beb-tam").value.toLowerCase() + ") · " + $("#beb-sabor").value.toLowerCase();
+  else x = qty.beb + " jugos naturales de " + val("jug-sabor") + " en " + val("jug-pres");
+  items.push(x); render(); };
+
+function texto(cot){
+  var l = [cot ? "Hola, Antojitos con Amor 💗 Me gustaría recibir una cotización de lo siguiente:" : "Hola, Antojitos con Amor 💗 Quisiera hacer este pedido:", ""];
+  items.forEach(function(i){ l.push("• " + i); });
+  l.push("");
+  var n = $("#nombre").value.trim(), f = $("#fecha").value, e = $("#evento").value.trim(), no = $("#notas").value.trim();
+  if(n) l.push("Nombre: " + n);
+  if(f) l.push("Fecha del evento: " + f.split("-").reverse().join("/"));
+  if(e) l.push("Evento: " + e);
+  l.push("Modalidad: " + $("#entrega").value);
+  if(no) l.push("Notas: " + no);
+  return l.join("\n");
+}
+
+function render(){
+  var ul = $("#lista"); ul.innerHTML = "";
+  items.forEach(function(t, idx){
+    var li = document.createElement("li");
+    var s = document.createElement("span"); s.textContent = t;
+    var b = document.createElement("button"); b.type = "button"; b.textContent = "Quitar";
+    b.onclick = function(){ items.splice(idx,1); render(); };
+    li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+  });
+  $("#vacio").style.display = items.length ? "none" : "block";
+  var dis = items.length ? "false" : "true";
+  $("#wa").setAttribute("aria-disabled", dis);
+  $("#cot").setAttribute("aria-disabled", dis);
+  $("#cnt").textContent = items.length;
+  $("#bar").classList.toggle("on", items.length > 0);
+  refreshLink();
+}
+function refreshLink(){
+  if(!items.length) return;
+  $("#wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto(false));
+  $("#cot").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto(true));
+}
+["nombre","fecha","evento","entrega","notas"].forEach(function(id){
+  $("#"+id).addEventListener("input", refreshLink);
+  $("#"+id).addEventListener("change", refreshLink);
+});
+$("#copiar").onclick = function(){
+  if(!items.length){ $("#msg").textContent = "Agrega al menos un snack para copiar el pedido."; return; }
+  var t = texto();
+  var done = function(){ $("#msg").textContent = "Pedido copiado. Pégalo en tu mensaje."; };
+  try { navigator.clipboard.writeText(t).then(done, function(){ $("#msg").textContent = "No se pudo copiar. Usa el botón de WhatsApp."; }); }
+  catch(e){ $("#msg").textContent = "No se pudo copiar. Usa el botón de WhatsApp."; }
+};
+render();
+</script>
+</body>
+</html>
