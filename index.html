@@ -13,8 +13,11 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Nunito,system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
 h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;margin:0;line-height:1.1}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* Portada */
 .hero{text-align:center;padding:44px 0 28px}
 .hero .snacks{font-size:2.2rem;letter-spacing:.3rem}
 .hero h1{font-size:clamp(2.6rem,10vw,4.6rem);color:var(--pink);font-weight:700;margin-top:8px}
@@ -22,9 +25,42 @@ h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;margin:0;line-height:1.1}
 .hero p.sub{max-width:46ch;margin:14px auto 0;color:var(--soft)}
 .hero a.cta{display:inline-block;margin-top:20px;background:var(--pink);color:var(--on-pink);text-decoration:none;font-weight:800;padding:12px 26px;border-radius:999px}
 .band{height:14px;background:repeating-linear-gradient(90deg,var(--pink) 0 24px,var(--butter) 24px 48px,var(--mint) 48px 72px)}
-section.item{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;margin:26px 0}
-section.item h2{font-size:1.9rem}
-section.item p.d{color:var(--soft);margin:6px 0 16px}
+
+/* Catálogo */
+.sec-t{font-size:2rem;text-align:center;margin-top:36px}
+.sec-s{text-align:center;color:var(--soft);margin:6px 0 22px}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+@media(max-width:560px){.cat{grid-template-columns:1fr 1fr;gap:10px}}
+.prod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:22px 12px 18px;background:var(--card);border:2px solid var(--line);border-radius:24px;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.prod:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 8px 20px rgba(232,54,111,.12)}
+.prod .e{font-size:2.6rem;line-height:1;width:72px;height:72px;display:grid;place-items:center;background:var(--pink2);border-radius:50%;margin-bottom:8px}
+.prod .n{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem;line-height:1.15}
+.prod .t{color:var(--soft);font-size:.86rem;line-height:1.3}
+.prod .go{margin-top:10px;font-weight:800;font-size:.86rem;color:var(--pink)}
+.prod .badge{position:absolute;top:10px;right:10px;background:var(--pink);color:var(--on-pink);font-weight:800;font-size:.75rem;padding:3px 9px;border-radius:999px}
+.prod .badge:empty{display:none}
+
+/* Ventana de opciones */
+dialog.sheet{border:0;padding:0;width:min(520px,calc(100% - 32px));max-height:min(88vh,760px);border-radius:28px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(58,23,48,.25);overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:pop .2s ease-out}
+dialog.sheet::backdrop{background:rgba(58,23,48,.45)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@media(max-width:560px){
+  dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:90vh}
+  dialog.sheet[open]{animation:up .25s ease-out}
+  @keyframes up{from{transform:translateY(100%)}}
+}
+.sheet-head{display:flex;gap:14px;align-items:center;padding:20px 20px 14px;border-bottom:2px solid var(--line)}
+.sheet-head .e{flex:none;font-size:2rem;width:56px;height:56px;display:grid;place-items:center;background:var(--pink2);border-radius:50%}
+.sheet-head h2{font-size:1.6rem}
+.sheet-head p{margin:2px 0 0;color:var(--soft);font-size:.92rem;line-height:1.35}
+.sheet-head .x{margin-left:auto;align-self:flex-start;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.sheet-body{padding:6px 20px 10px;overflow-y:auto}
+.sheet-foot{display:flex;gap:12px;align-items:flex-end;padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--card)}
+.sheet-foot .btn{flex:1;padding:13px 18px}
+.sheet-foot .l{display:block;font-weight:800;font-size:.8rem;color:var(--soft);margin-bottom:4px}
+
+/* Campos */
 .field{margin:14px 0}
 .field>label,.field>span.l{display:block;font-weight:800;font-size:.92rem;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -34,18 +70,21 @@ section.item p.d{color:var(--soft);margin:6px 0 16px}
 .chips input:focus-visible+label{outline:3px solid var(--butter);outline-offset:2px}
 select,input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
 select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
-.row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--bg)}
-.qty button{width:40px;height:40px;border:0;background:none;font-size:1.3rem;color:var(--pink);font-weight:800;cursor:pointer}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:1.3rem;color:var(--pink);font-weight:800;cursor:pointer}
 .qty output{min-width:38px;text-align:center;font-weight:800}
-.btn{border:0;cursor:pointer;font:800 1rem Nunito,sans-serif;background:var(--pink);color:var(--on-pink);padding:12px 22px;border-radius:999px}
+.btn{border:0;cursor:pointer;font:800 1rem Nunito,sans-serif;background:var(--pink);color:var(--on-pink);padding:12px 22px;border-radius:999px;text-decoration:none;text-align:center}
 .btn.alt{background:var(--butter);color:#3a1730}
 .hidden{display:none}
+
+/* Carrito */
+section.item{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;margin:40px 0 26px}
 #pedido h2{font-size:1.9rem}
 .lista{list-style:none;padding:0;margin:14px 0}
 .lista li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;background:var(--bg);border-radius:16px;margin-bottom:8px}
 .lista li button{border:0;background:none;color:var(--pink);font-weight:800;cursor:pointer;font-size:.9rem}
 .vacio{color:var(--soft);padding:10px 0}
+.vacio a{color:var(--pink);font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -54,7 +93,9 @@ select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 footer{text-align:center;color:var(--soft);padding:26px 0 90px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;justify-content:center;gap:6px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--pink);color:var(--on-pink);font-weight:800;text-decoration:none}
 .bar.on{display:flex}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;transition:opacity .2s,transform .2s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -68,37 +109,70 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
 <div class="band"></div>
 
 <main class="wrap" id="menu">
+  <h2 class="sec-t">¿Qué se te antoja?</h2>
+  <p class="sec-s">Toca un antojito para elegir sabor, detalles y cantidad.</p>
 
-  <section class="item" id="palomitas">
-    <h2>🍿 Palomitas</h2>
-    <p class="d">Bolsitas listas para regalar, repartir o disfrutar en la fiesta.</p>
+  <div class="cat">
+    <button type="button" class="prod" data-open="palomitas"><span class="badge"></span><span class="e" aria-hidden="true">🍿</span><span class="n">Palomitas</span><span class="t">Caramelizadas o simples</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="pinchos"><span class="badge"></span><span class="e" aria-hidden="true">🍡</span><span class="n">Pinchos de masmelow</span><span class="t">Con la temática que elijas</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="sandwiches"><span class="badge"></span><span class="e" aria-hidden="true">🥪</span><span class="n">Sándwiches mini</span><span class="t">Simples o con temática</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="cupcakes"><span class="badge"></span><span class="e" aria-hidden="true">🧁</span><span class="n">Cupcakes</span><span class="t">Chocolate, vainilla o fresa</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="hotdog"><span class="badge"></span><span class="e" aria-hidden="true">🌭</span><span class="n">Hot dogs</span><span class="t">Clásicos, con queso o con todo</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="hamburguesas"><span class="badge"></span><span class="e" aria-hidden="true">🍔</span><span class="n">Mini hamburguesas</span><span class="t">De res o de pollo</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="nachos"><span class="badge"></span><span class="e" aria-hidden="true">🧀</span><span class="n">Nachos con queso</span><span class="t">Individual o para compartir</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="zambo"><span class="badge"></span><span class="e" aria-hidden="true">🎃</span><span class="n">Zambo preparado</span><span class="t">Preparado al momento</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="nieves"><span class="badge"></span><span class="e" aria-hidden="true">🍦</span><span class="n">Nieves</span><span class="t">4 sabores, en vasito</span><span class="go">Elegir →</span></button>
+    <button type="button" class="prod" data-open="bebidas"><span class="badge"></span><span class="e" aria-hidden="true">🥤</span><span class="n">Bebidas</span><span class="t">Refrescos y jugos naturales</span><span class="go">Elegir →</span></button>
+  </div>
+
+  <section class="item" id="pedido">
+    <h2>🛒 Tu carrito</h2>
+    <ul class="lista" id="lista"></ul>
+    <p class="vacio" id="vacio">Tu carrito está vacío. <a href="#menu">Elige un antojito</a> para empezar.</p>
+    <div class="grid">
+      <div class="field"><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
+      <div class="field"><label for="fecha">Fecha del evento</label><input type="date" id="fecha"></div>
+      <div class="field"><label for="evento">Tipo de evento</label><input type="text" id="evento" placeholder="Cumpleaños, baby shower, reunión…"></div>
+      <div class="field"><label for="entrega">Entrega o recogida</label>
+        <select id="entrega"><option>Recoger en el local</option><option>Entrega a domicilio</option></select></div>
+    </div>
+    <div class="field"><label for="notas">Notas, colores o detalles especiales</label><textarea id="notas" rows="3"></textarea></div>
+    <div class="acts">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Hacer mi pedido</a>
+      <a class="btn alt" id="cot" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar cotización</a>
+      <button class="btn alt" type="button" id="copiar">Copiar carrito</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</main>
+
+<!-- Ventanas de opciones de cada producto -->
+<dialog class="sheet" id="palomitas" aria-labelledby="palomitas-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🍿</span><div><h2 id="palomitas-t">Palomitas</h2><p>Bolsitas listas para regalar, repartir o disfrutar en la fiesta.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Sabor</span>
-      <div class="chips" data-name="pal-sabor">
+      <div class="chips">
         <input type="radio" name="pal-sabor" id="ps1" value="Caramelizadas" checked><label for="ps1">Caramelizadas</label>
         <input type="radio" name="pal-sabor" id="ps2" value="Simples"><label for="ps2">Simples</label>
       </div></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de bolsitas</span><div class="qty" data-q="pal"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-pal">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Bolsitas</span><div class="qty" data-q="pal"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-pal">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="pinchos">
-    <h2>🍡 Pinchos de masmelow</h2>
-    <p class="d">Decorados con colores y detalles de la temática que tú elijas.</p>
+<dialog class="sheet" id="pinchos" aria-labelledby="pinchos-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🍡</span><div><h2 id="pinchos-t">Pinchos de masmelow</h2><p>Decorados con colores y detalles de la temática que tú elijas.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><label for="pin-tema">Temática</label>
       <select id="pin-tema">
         <option>Cumpleaños</option><option>Unicornio</option><option>Princesas</option><option>Superhéroes</option><option>Baby shower</option><option>Navidad</option><option>Halloween</option><option>San Valentín</option><option>Sin temática (colores a elegir)</option><option>Otra (la describo en notas)</option>
       </select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de pinchos</span><div class="qty" data-q="pin"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-pin">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Pinchos</span><div class="qty" data-q="pin"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-pin">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="sandwiches">
-    <h2>🥪 Sándwiches mini</h2>
-    <p class="d">Pequeños, frescos y perfectos para mesas de dulces y bocadillos.</p>
+<dialog class="sheet" id="sandwiches" aria-labelledby="sandwiches-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🥪</span><div><h2 id="sandwiches-t">Sándwiches mini</h2><p>Pequeños, frescos y perfectos para mesas de dulces y bocadillos.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Estilo</span>
       <div class="chips">
         <input type="radio" name="san-estilo" id="se1" value="Simples" checked><label for="se1">Simples</label>
@@ -108,15 +182,13 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
       <select id="san-tema"><option>Cumpleaños</option><option>Unicornio</option><option>Princesas</option><option>Superhéroes</option><option>Baby shower</option><option>Navidad</option><option>Halloween</option><option>Otra (la describo en notas)</option></select></div>
     <div class="field"><label for="san-relleno">Relleno</label>
       <select id="san-relleno"><option>Jamón y queso</option><option>Pollo</option><option>Atún</option><option>Vegetariano</option><option>Otro (lo describo en notas)</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de sándwiches</span><div class="qty" data-q="san"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-san">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Sándwiches</span><div class="qty" data-q="san"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-san">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="cupcakes">
-    <h2>🧁 Cupcakes</h2>
-    <p class="d">Suaves, decorados y listos para endulzar tu mesa.</p>
+<dialog class="sheet" id="cupcakes" aria-labelledby="cupcakes-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🧁</span><div><h2 id="cupcakes-t">Cupcakes</h2><p>Suaves, decorados y listos para endulzar tu mesa.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Sabor</span>
       <div class="chips">
         <input type="radio" name="cup-sabor" id="cs1" value="Chocolate" checked><label for="cs1">Chocolate</label>
@@ -125,37 +197,31 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
       </div></div>
     <div class="field"><label for="cup-glaseado">Tipo de glaseado</label>
       <select id="cup-glaseado"><option>Buttercream</option><option>Crema chantilly</option><option>Queso crema</option><option>Ganache de chocolate</option><option>Fondant decorado</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de cupcakes</span><div class="qty" data-q="cup"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-cup">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Cupcakes</span><div class="qty" data-q="cup"><button type="button" aria-label="Menos">−</button><output>12</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-cup">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="hotdog">
-    <h2>🌭 Hot dogs</h2>
-    <p class="d">Calientes, jugosos y con el toque que más te guste.</p>
+<dialog class="sheet" id="hotdog" aria-labelledby="hotdog-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🌭</span><div><h2 id="hotdog-t">Hot dogs</h2><p>Calientes, jugosos y con el toque que más te guste.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><label for="hd-tipo">Estilo</label>
       <select id="hd-tipo"><option>Clásico</option><option>Con queso</option><option>Con todo</option><option>Mini (para fiestas)</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de hot dogs</span><div class="qty" data-q="hd"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-hd">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Hot dogs</span><div class="qty" data-q="hd"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-hd">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="hamburguesas">
-    <h2>🍔 Mini hamburguesas</h2>
-    <p class="d">Pequeñas en tamaño, gigantes en sabor.</p>
+<dialog class="sheet" id="hamburguesas" aria-labelledby="hamburguesas-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🍔</span><div><h2 id="hamburguesas-t">Mini hamburguesas</h2><p>Pequeñas en tamaño, gigantes en sabor.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><label for="ham-tipo">Tipo</label>
       <select id="ham-tipo"><option>Res con queso</option><option>Res sencilla</option><option>Pollo con queso</option><option>Pollo sencilla</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de mini hamburguesas</span><div class="qty" data-q="ham"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-ham">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Hamburguesas</span><div class="qty" data-q="ham"><button type="button" aria-label="Menos">−</button><output>10</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-ham">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="nachos">
-    <h2>🧀 Nachos con queso</h2>
-    <p class="d">Crujientes, bañados en queso caliente.</p>
+<dialog class="sheet" id="nachos" aria-labelledby="nachos-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🧀</span><div><h2 id="nachos-t">Nachos con queso</h2><p>Crujientes, bañados en queso caliente.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Presentación</span>
       <div class="chips">
         <input type="radio" name="nac-tam" id="nt1" value="individual" checked><label for="nt1">Individual</label>
@@ -166,26 +232,22 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
         <input type="radio" name="nac-jal" id="nj1" value="con jalapeños" checked><label for="nj1">Con jalapeños</label>
         <input type="radio" name="nac-jal" id="nj2" value="sin jalapeños"><label for="nj2">Sin jalapeños</label>
       </div></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de porciones</span><div class="qty" data-q="nac"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-nac">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Porciones</span><div class="qty" data-q="nac"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-nac">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="zambo">
-    <h2>🎃 Zambo preparado</h2>
-    <p class="d">El antojito de siempre, preparado al momento.</p>
+<dialog class="sheet" id="zambo" aria-labelledby="zambo-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🎃</span><div><h2 id="zambo-t">Zambo preparado</h2><p>El antojito de siempre, preparado al momento.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><label for="zam-prep">Preparación</label>
       <select id="zam-prep"><option>Con todo (carne molida, repollo, cebolla, salsa y queso)</option><option>A elegir (describo los ingredientes en notas)</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de porciones</span><div class="qty" data-q="zam"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-zam">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Porciones</span><div class="qty" data-q="zam"><button type="button" aria-label="Menos">−</button><output>4</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-zam">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="nieves">
-    <h2>🍦 Nieves</h2>
-    <p class="d">Frías y cremosas. Disponibles solo en vasito.</p>
+<dialog class="sheet" id="nieves" aria-labelledby="nieves-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🍦</span><div><h2 id="nieves-t">Nieves</h2><p>Frías y cremosas. Disponibles solo en vasito.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Sabor</span>
       <div class="chips">
         <input type="radio" name="nie-sabor" id="ns1" value="Vainilla" checked><label for="ns1">Vainilla</label>
@@ -195,15 +257,13 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
       </div></div>
     <div class="field"><label for="nie-extra">Topping o extra</label>
       <select id="nie-extra"><option>Sencilla (sin topping)</option><option>Con topping de gomitas</option><option>Con tamarindo</option><option>Con extra de dulce de leche</option></select></div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de nieves</span><div class="qty" data-q="nie"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-nie">🛒 Enviar al carrito</button>
-    </div>
-  </section>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Nieves</span><div class="qty" data-q="nie"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-nie">Agregar al carrito</button></div>
+</dialog>
 
-  <section class="item" id="bebidas">
-    <h2>🥤 Bebidas</h2>
-    <p class="d">Refrescos y jugos naturales para acompañar tus antojitos.</p>
+<dialog class="sheet" id="bebidas" aria-labelledby="bebidas-t">
+  <div class="sheet-head"><span class="e" aria-hidden="true">🥤</span><div><h2 id="bebidas-t">Bebidas</h2><p>Refrescos y jugos naturales para acompañar tus antojitos.</p></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+  <div class="sheet-body">
     <div class="field"><span class="l">Tipo de bebida</span>
       <div class="chips">
         <input type="radio" name="beb-tipo" id="bt1" value="lata" checked><label for="bt1">Refresco en lata</label>
@@ -228,43 +288,30 @@ footer{text-align:center;color:var(--soft);padding:26px 0 90px}
           <input type="radio" name="jug-pres" id="jp2" value="bolsa"><label for="jp2">Bolsa</label>
         </div></div>
     </div>
-    <div class="row">
-      <div class="field"><span class="l">Cantidad de bebidas</span><div class="qty" data-q="beb"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div>
-      <button class="btn" type="button" id="add-beb">🛒 Enviar al carrito</button>
-    </div>
-  </section>
-
-  <section class="item" id="pedido">
-    <h2>🛒 Tu carrito</h2>
-    <ul class="lista" id="lista"></ul>
-    <p class="vacio" id="vacio">Tu carrito está vacío. Elige un snack y pulsa “Enviar al carrito”.</p>
-    <div class="grid">
-      <div class="field"><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
-      <div class="field"><label for="fecha">Fecha del evento</label><input type="date" id="fecha"></div>
-      <div class="field"><label for="evento">Tipo de evento</label><input type="text" id="evento" placeholder="Cumpleaños, baby shower, reunión…"></div>
-      <div class="field"><label for="entrega">Entrega o recogida</label>
-        <select id="entrega"><option>Recoger en el local</option><option>Entrega a domicilio</option></select></div>
-    </div>
-    <div class="field"><label for="notas">Notas, colores o detalles especiales</label><textarea id="notas" rows="3"></textarea></div>
-    <div class="acts">
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Hacer mi pedido</a>
-      <a class="btn alt" id="cot" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar cotización</a>
-      <button class="btn alt" type="button" id="copiar">Copiar carrito</button>
-    </div>
-    <div class="msg" id="msg" role="status"></div>
-  </section>
-</main>
+  </div>
+  <div class="sheet-foot"><div><span class="l">Bebidas</span><div class="qty" data-q="beb"><button type="button" aria-label="Menos">−</button><output>6</output><button type="button" aria-label="Más">+</button></div></div><button class="btn" type="button" id="add-beb">Agregar al carrito</button></div>
+</dialog>
 
 <div class="band"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <a class="bar" id="bar" href="#pedido">🛒 <span id="cnt">0</span> en el carrito · Ver carrito</a>
 <footer class="wrap"><strong style="font-family:Fredoka,sans-serif">Antojitos con Amor</strong><br>Pequeños antojos, grandes momentos.</footer>
 
 <script>
 // Pon aquí el número de WhatsApp del negocio con código de país, solo dígitos (ej. "50499999999").
 var WHATSAPP = "";
-var items = [];
+var items = []; // cada elemento: {k: id del producto, t: texto}
 var $ = function(s){return document.querySelector(s)};
 var qty = {pal:10, pin:12, san:12, cup:12, hd:10, ham:10, nac:4, zam:4, nie:6, beb:6};
+
+// Abrir y cerrar las ventanas de cada producto
+document.querySelectorAll(".prod").forEach(function(card){
+  card.onclick = function(){ document.getElementById(card.dataset.open).showModal(); };
+});
+document.querySelectorAll("dialog.sheet").forEach(function(d){
+  d.querySelector(".x").onclick = function(){ d.close(); };
+  d.addEventListener("click", function(e){ if(e.target === d) d.close(); }); // clic fuera = cerrar
+});
 
 document.querySelectorAll(".qty").forEach(function(box){
   var k = box.dataset.q, out = box.querySelector("output"), b = box.querySelectorAll("button");
@@ -274,40 +321,44 @@ document.querySelectorAll(".qty").forEach(function(box){
 
 function val(name){ return document.querySelector("input[name="+name+"]:checked").value; }
 
+var toastTimer;
+function toast(t){
+  var el = $("#toast"); el.textContent = t; el.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+}
+
+// Agrega al carrito, cierra la ventana y avisa
+function add(btn, text){
+  var d = btn.closest("dialog");
+  items.push({k: d.id, t: text});
+  render(); d.close();
+  toast("✓ Agregado al carrito");
+}
+
 document.querySelectorAll("input[name=san-estilo]").forEach(function(r){
   r.onchange = function(){ $("#san-tema-box").classList.toggle("hidden", val("san-estilo") !== "Temáticos"); };
 });
 
 $("#add-pal").onclick = function(){
-  items.push(qty.pal + " bolsitas de palomitas " + val("pal-sabor").toLowerCase());
-  render(); };
+  add(this, qty.pal + " bolsitas de palomitas " + val("pal-sabor").toLowerCase()); };
 $("#add-pin").onclick = function(){
-  items.push(qty.pin + " pinchos de masmelow · temática: " + $("#pin-tema").value);
-  render(); };
+  add(this, qty.pin + " pinchos de masmelow · temática: " + $("#pin-tema").value); };
 $("#add-san").onclick = function(){
   var est = val("san-estilo");
   var t = est === "Temáticos" ? " con temática de " + $("#san-tema").value : " simples";
-  items.push(qty.san + " sándwiches mini" + t + " · relleno: " + $("#san-relleno").value);
-  render(); };
-
+  add(this, qty.san + " sándwiches mini" + t + " · relleno: " + $("#san-relleno").value); };
 $("#add-cup").onclick = function(){
-  items.push(qty.cup + " cupcakes de " + val("cup-sabor").toLowerCase() + " · glaseado: " + $("#cup-glaseado").value.toLowerCase());
-  render(); };
+  add(this, qty.cup + " cupcakes de " + val("cup-sabor").toLowerCase() + " · glaseado: " + $("#cup-glaseado").value.toLowerCase()); };
 $("#add-hd").onclick = function(){
-  items.push(qty.hd + " hot dogs · estilo: " + $("#hd-tipo").value.toLowerCase());
-  render(); };
+  add(this, qty.hd + " hot dogs · estilo: " + $("#hd-tipo").value.toLowerCase()); };
 $("#add-ham").onclick = function(){
-  items.push(qty.ham + " mini hamburguesas · " + $("#ham-tipo").value.toLowerCase());
-  render(); };
+  add(this, qty.ham + " mini hamburguesas · " + $("#ham-tipo").value.toLowerCase()); };
 $("#add-nac").onclick = function(){
-  items.push(qty.nac + " porciones de nachos con queso (" + val("nac-tam") + ", " + val("nac-jal") + ")");
-  render(); };
+  add(this, qty.nac + " porciones de nachos con queso (" + val("nac-tam") + ", " + val("nac-jal") + ")"); };
 $("#add-zam").onclick = function(){
-  items.push(qty.zam + " zambo preparado · " + $("#zam-prep").value.toLowerCase());
-  render(); };
+  add(this, qty.zam + " zambo preparado · " + $("#zam-prep").value.toLowerCase()); };
 $("#add-nie").onclick = function(){
-  items.push(qty.nie + " nieves en vasito de " + val("nie-sabor").toLowerCase() + " · " + $("#nie-extra").value.toLowerCase());
-  render(); };
+  add(this, qty.nie + " nieves en vasito de " + val("nie-sabor").toLowerCase() + " · " + $("#nie-extra").value.toLowerCase()); };
 
 function bebToggle(){
   var t = val("beb-tipo");
@@ -321,11 +372,11 @@ $("#add-beb").onclick = function(){
   if(t === "lata") x = qty.beb + " refrescos en lata · " + $("#beb-sabor").value.toLowerCase();
   else if(t === "botella") x = qty.beb + " refrescos en botella (" + $("#beb-tam").value.toLowerCase() + ") · " + $("#beb-sabor").value.toLowerCase();
   else x = qty.beb + " jugos naturales de " + val("jug-sabor") + " en " + val("jug-pres");
-  items.push(x); render(); };
+  add(this, x); };
 
 function texto(cot){
   var l = [cot ? "Hola, Antojitos con Amor 💗 Me gustaría recibir una cotización de lo siguiente:" : "Hola, Antojitos con Amor 💗 Quisiera hacer este pedido:", ""];
-  items.forEach(function(i){ l.push("• " + i); });
+  items.forEach(function(i){ l.push("• " + i.t); });
   l.push("");
   var n = $("#nombre").value.trim(), f = $("#fecha").value, e = $("#evento").value.trim(), no = $("#notas").value.trim();
   if(n) l.push("Nombre: " + n);
@@ -338,12 +389,17 @@ function texto(cot){
 
 function render(){
   var ul = $("#lista"); ul.innerHTML = "";
-  items.forEach(function(t, idx){
+  items.forEach(function(it, idx){
     var li = document.createElement("li");
-    var s = document.createElement("span"); s.textContent = t;
+    var s = document.createElement("span"); s.textContent = it.t;
     var b = document.createElement("button"); b.type = "button"; b.textContent = "Quitar";
     b.onclick = function(){ items.splice(idx,1); render(); };
     li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+  });
+  // Marca en cada tarjeta cuántas veces está en el carrito
+  document.querySelectorAll(".prod").forEach(function(card){
+    var n = items.filter(function(it){ return it.k === card.dataset.open; }).length;
+    card.querySelector(".badge").textContent = n ? "✓ " + n : "";
   });
   $("#vacio").style.display = items.length ? "none" : "block";
   var dis = items.length ? "false" : "true";
